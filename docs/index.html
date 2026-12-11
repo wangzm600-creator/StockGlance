@@ -1,0 +1,463 @@
+<title>一瞥行情 StockGlance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="一瞥行情（StockGlance）v1.3.1 的下载页。这是一个 Windows 11 桌面悬浮行情组件，最多同屏 5 个标的，支持 A 股、上金所 Au99.99 与伦敦金混合。页面提供安装器与完整包下载、三步安装指引、首次使用设置说明、SHA-256 校验和常见问题。又称股票悬浮窗、桌面行情卡片。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: full-width obsidian-to-paper bands, one 1080px inner wrapper per band; hero opens with the real widget screenshot floating beside the download button. */
+:root {
+  --bg: #F2F3F5;
+  --surface: #FFFFFF;
+  --surface-2: #E8EAEE;
+  --ink: #171A20;
+  --muted: #5B6270;
+  --line: #D9DDE3;
+  --accent: #8A6A00;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F3E8C9;
+  --ok: #177B4B;
+  --warn: #9A5B00;
+  --warn-soft: #FBF0DC;
+  --up: #C0392B;
+  --down: #177B4B;
+  --shadow: 0 18px 44px rgba(23, 26, 32, .16);
+  --font-display: "Space Grotesk", "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-body: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1015;
+    --surface: #151A21;
+    --surface-2: #1D242E;
+    --ink: #E7EAEE;
+    --muted: #98A2B3;
+    --line: #2A323D;
+    --accent: #D9B44A;
+    --accent-ink: #171A20;
+    --accent-soft: #2A2410;
+    --ok: #4CC38A;
+    --warn: #E0A63C;
+    --warn-soft: #2A2008;
+    --up: #E5484D;
+    --down: #4CC38A;
+    --shadow: 0 18px 44px rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1015;
+  --surface: #151A21;
+  --surface-2: #1D242E;
+  --ink: #E7EAEE;
+  --muted: #98A2B3;
+  --line: #2A323D;
+  --accent: #D9B44A;
+  --accent-ink: #171A20;
+  --accent-soft: #2A2410;
+  --ok: #4CC38A;
+  --warn: #E0A63C;
+  --warn-soft: #2A2008;
+  --up: #E5484D;
+  --down: #4CC38A;
+  --shadow: 0 18px 44px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.25; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* hero band */
+.hero {
+  background: linear-gradient(180deg, var(--surface-2), var(--bg));
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.topnav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: .5rem 2.5rem; }
+.brand { display: flex; align-items: center; gap: .55rem; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+.brand svg { color: var(--accent); flex: none; }
+.topnav nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.topnav nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+.topnav nav a:hover { color: var(--ink); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3rem; align-items: center; }
+.eyebrow { font-size: .8rem; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; font-family: var(--font-display); font-weight: 500; }
+.hero h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); font-weight: 700; margin-top: .6rem; }
+.hero h1 .latin { display: block; font-size: .42em; font-weight: 500; color: var(--muted); letter-spacing: .06em; margin-top: .3rem; }
+.tagline { font-size: 1.12rem; color: var(--muted); margin-top: .9rem; max-width: 34em; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+.chip { font-size: .8rem; font-family: var(--font-display); font-weight: 500; padding: .2rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); }
+.chip.gold { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.cta-row { display: flex; flex-wrap: wrap; gap: .9rem; align-items: stretch; margin-top: 1.6rem; }
+.btn {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: .1rem;
+  background: var(--accent); color: var(--accent-ink); text-decoration: none;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+  padding: .8rem 1.5rem; border-radius: 10px; box-shadow: var(--shadow);
+  transition: transform .15s ease;
+}
+.btn small { font-weight: 500; font-size: .74rem; opacity: .82; font-family: var(--font-mono); }
+.btn:hover { transform: translateY(-2px); }
+.btn-2 {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: .1rem;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  text-decoration: none; font-weight: 600; font-size: .95rem; padding: .8rem 1.2rem; border-radius: 10px;
+}
+.btn-2 small { font-weight: 400; font-size: .74rem; color: var(--muted); }
+.btn-2:hover { border-color: var(--accent); }
+.cta-note { margin-top: .9rem; font-size: .85rem; color: var(--muted); max-width: 36em; }
+.hero-shot { position: relative; }
+.hero-shot img { border-radius: 14px; box-shadow: var(--shadow); margin-inline: auto; width: min(100%, 430px); animation: float 7s ease-in-out infinite; }
+.hero-shot figcaption { text-align: center; font-size: .8rem; color: var(--muted); margin-top: .9rem; }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-.5deg); } 50% { transform: translateY(-9px) rotate(-.5deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-shot img { animation: none; } .btn { transition: none; } }
+
+/* spec strip */
+.specs { border-bottom: 1px solid var(--line); background: var(--surface); }
+.specs .wrap { display: flex; flex-wrap: wrap; gap: 2.5rem; padding-block: 1.4rem; }
+.spec { min-width: 0; }
+.spec b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+.spec span { font-size: .82rem; color: var(--muted); }
+
+/* sections */
+section { padding-block: 3.25rem; }
+section + section { border-top: 1px solid var(--line); }
+.sec-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.sec-head h2 { font-size: 1.5rem; font-weight: 700; }
+.sec-head p { color: var(--muted); font-size: .92rem; }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.feature { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.15rem 1.25rem; min-width: 0; }
+.feature svg { color: var(--accent); }
+.feature h3 { font-size: 1rem; font-weight: 700; margin-top: .6rem; }
+.feature p { font-size: .88rem; color: var(--muted); margin-top: .35rem; }
+
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 1.4rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 3rem 1fr; gap: 1.1rem; align-items: start; }
+.steps li::before {
+  content: counter(step);
+  font-family: var(--font-display); font-weight: 700; font-size: 1.15rem;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);
+}
+.steps h3 { font-size: 1.05rem; font-weight: 700; }
+.steps p { color: var(--muted); font-size: .93rem; margin-top: .3rem; max-width: 46em; }
+.steps code, .inline-code { font-family: var(--font-mono); font-size: .85em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: .08em .4em; }
+.callout { margin-top: .8rem; border-left: 3px solid var(--warn); background: var(--warn-soft); border-radius: 0 8px 8px 0; padding: .8rem 1rem; font-size: .88rem; max-width: 46em; }
+.callout b { color: var(--warn); }
+
+.firstuse { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2.5rem; align-items: start; }
+.firstuse figure { margin: 0; }
+.firstuse img { border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.firstuse figcaption { font-size: .8rem; color: var(--muted); margin-top: .7rem; }
+.firstuse ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .7rem; color: var(--muted); font-size: .93rem; }
+.firstuse ul b { color: var(--ink); }
+
+.verify-grid { display: grid; gap: 1.2rem; }
+.hashbox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; }
+.hashbox .label { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: .82rem; color: var(--muted); margin-bottom: .6rem; }
+.copybtn { font: 600 .8rem var(--font-body); color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 7px; padding: .3rem .8rem; cursor: pointer; }
+.copybtn:hover { filter: brightness(1.05); }
+.hash { font-family: var(--font-mono); font-size: .82rem; word-break: break-all; background: var(--surface-2); border-radius: 8px; padding: .6rem .8rem; }
+.cmd { font-family: var(--font-mono); font-size: .82rem; overflow-x: auto; background: var(--surface-2); border-radius: 8px; padding: .6rem .8rem; margin-top: .6rem; white-space: pre; }
+.files { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.files table { border-collapse: collapse; width: 100%; font-size: .88rem; min-width: 480px; }
+.files th, .files td { text-align: left; padding: .65rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.files th { font-size: .78rem; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.files tr:last-child td { border-bottom: 0; }
+.files td.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: .8rem; white-space: nowrap; }
+.okline { display: flex; align-items: center; gap: .5rem; color: var(--ok); font-size: .88rem; font-weight: 600; }
+
+.faq { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem .25rem; font-weight: 600; font-size: .98rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--font-display); font-size: 1.2rem; color: var(--muted); flex: none; transition: transform .15s ease; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq .answer { padding: 0 .25rem 1.1rem; color: var(--muted); font-size: .92rem; max-width: 52em; }
+.faq .answer p + p { margin-top: .5rem; }
+
+footer { border-top: 1px solid var(--line); background: var(--surface); }
+footer .wrap { padding-block: 1.8rem; display: grid; gap: .5rem; }
+footer p { font-size: .82rem; color: var(--muted); max-width: 60em; }
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .hero-shot { order: -1; }
+  .hero-shot img { width: min(100%, 360px); }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .firstuse { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .features { grid-template-columns: 1fr; }
+  .specs .wrap { gap: 1.4rem 2rem; }
+  .steps li { grid-template-columns: 2.4rem 1fr; gap: .8rem; }
+  .steps li::before { width: 2.2rem; height: 2.2rem; font-size: 1rem; }
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topnav">
+      <a class="brand" href="#top">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="17" height="13" rx="3"/><path d="M5 12l3-3.5 2.5 2.5L15 7"/></svg>
+        一瞥行情
+      </a>
+      <nav>
+        <a href="#install">安装指引</a>
+        <a href="#first-use">首次使用</a>
+        <a href="#verify">校验与文件</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+    </div>
+    <div class="hero-grid" id="top">
+      <div>
+        <p class="eyebrow">Windows 11 桌面悬浮行情组件</p>
+        <h1>一瞥行情<span class="latin">StockGlance</span></h1>
+        <p class="tagline">把重要的价格，排在桌面一角。最多 5 个标的同屏，A 股、上金所 Au99.99 和伦敦金自由组合，抬头一瞥就够了。</p>
+        <div class="chips">
+          <span class="chip gold">v1.3.1</span>
+          <span class="chip">Windows 11</span>
+          <span class="chip">免管理员权限</span>
+          <span class="chip">无遥测</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="StockGlance-Setup.exe" target="_blank" rel="noopener">下载安装器<small>StockGlance-Setup.exe · 78 KB</small></a>
+          <a class="btn-2" href="StockGlance-1.3.1-win11.zip" target="_blank" rel="noopener">完整包下载<small>安装器 + 使用说明 + 校验文件 · 60 KB</small></a>
+        </div>
+        <p class="cta-note">按钮会在新标签页开始下载；浏览器若询问是否保留文件，请选择“保留”。下载后双击即可安装，全程不需要管理员权限。</p>
+      </div>
+      <figure class="hero-shot">
+        <img src="stockglance-panel.png" alt="一瞥行情实际运行截图：深色圆角列表同屏显示贵州茅台、上金所黄金、宁德时代、伦敦金、中国平安五个标的的价格与涨跌" width="450" height="414">
+        <figcaption>实机截图：五标的混合面板（150% DPI）</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<div class="specs">
+  <div class="wrap">
+    <div class="spec"><b>5</b><span>个标的同屏混合</span></div>
+    <div class="spec"><b>10–20 s</b><span>刷新间隔可选</span></div>
+    <div class="spec"><b>78 KB</b><span>安装器体积</span></div>
+    <div class="spec"><b>0</b><span>遥测与自选股上传</span></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>它做什么</h2>
+      <p>一个安静待在桌面角落的行情卡片，不登录、不交易、不打扰。</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M2 8h16M2 12.5h16"/></svg>
+        <h3>混合标的列表</h3>
+        <p>沪深 A 股、上金所 Au99.99、伦敦金 XAU 任意组合；2–5 个标的自动排成对齐的圆角列表。</p>
+      </div>
+      <div class="feature">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5l6 2.5v5c0 4-2.6 6.6-6 7.5-3.4-.9-6-3.5-6-7.5V5z"/></svg>
+        <h3>悬浮总在最前</h3>
+        <p>拖动空白处移动，解锁后拖右下角缩放；锁定位置后不怕误碰，睡眠唤醒自动回到可见工作区。</p>
+      </div>
+      <div class="feature">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7"/><path d="M16.5 3.5v3h-3"/></svg>
+        <h3>克制的刷新</h3>
+        <p>10 / 15 / 20 秒可选；失败保留最后价格并退避重试，睡眠暂停轮询，网络恢复立即刷新。</p>
+      </div>
+      <div class="feature">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5v15M2.5 10h15"/></svg>
+        <h3>外观随你</h3>
+        <p>圆角方卡、胶囊、圆形三种形状；曜石黑、雾白、海军蓝或自定义色；70–100% 透明度与自定义宽高。</p>
+      </div>
+      <div class="feature">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8.5" width="13" height="9" rx="2.5"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+        <h3>隐私留在本机</h3>
+        <p>不登录、不交易、无遥测，不上传自选股；设置只存在本机 %LOCALAPPDATA%\StockGlance。</p>
+      </div>
+      <div class="feature">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v10"/><path d="M6 8.5l4 4 4-4"/><path d="M3.5 16.5h13"/></svg>
+        <h3>干净的装卸</h3>
+        <p>当前用户免管理员安装；升级保留个人设置并拒绝误降级；卸载移除程序与启动项，保留设置。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>三步装好</h2>
+      <p>适用于 Windows 11（x64 已完整实机验证，ARM64 兼容但未完整实测）。</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>下载安装器</h3>
+          <p>点页首的“下载安装器”，得到 <code>StockGlance-Setup.exe</code>（78 KB）。浏览器若提示“可能有害”，选择保留；不放心的话先对照下方 SHA-256 校验。</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>双击安装</h3>
+          <p>按向导下一步即可，默认装到当前用户的 <code>%LOCALAPPDATA%\Programs\StockGlance</code>，不需要管理员权限。开始菜单快捷方式和卸载项自动创建，桌面快捷方式可选。</p>
+          <div class="callout"><b>看到“Windows 已保护你的电脑”？</b> 安装包暂无商业数字签名，SmartScreen 会提示未知发布者。点“更多信息”→“仍要运行”即可继续。这是未签名应用的正常提示，校验和一致即说明文件未被篡改。</div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>启动并选标的</h3>
+          <p>安装结束勾选“立即启动一瞥行情”。首次启动自动打开设置页：选好标的、点“验证全部”、再点“应用”，卡片就出现在桌面上了。</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="first-use">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>首次使用</h2>
+      <p>设置页一次配好标的与外观，之后双击卡片随时改。</p>
+    </div>
+    <div class="firstuse">
+      <figure>
+        <img src="stockglance-settings.png" alt="一瞥行情设置页截图：五个观察位分别配置 A 股代码与黄金品种，下方为尺寸、形状、主题、刷新与透明度选项" width="1000" height="941">
+        <figcaption>设置页实机截图：混合标的与外观行为</figcaption>
+      </figure>
+      <ul>
+        <li><b>五个观察位：</b>每位可选“未使用 / A 股 / Au99.99 / 伦敦金”。A 股填六位代码（沪深可用，北交所 920xxx 为实验性支持）；黄金无需代码，Au99.99 单位是 CNY/克，伦敦金是 USD/盎司。</li>
+        <li><b>验证全部：</b>逐项请求当前行情并回报结果，重复或格式错误的代码会被拦截；确认无误后点“应用”。</li>
+        <li><b>黄金的来源标识：</b>Au99.99 优先用上金所官方延时页，页面临时返回 0.0 时自动改用同官网当日收盘价，并明确标注“官方延时”或“官方收盘价”。</li>
+        <li><b>日常操作：</b>双击卡片或点悬停的设置按钮打开设置；<span class="inline-code">F5</span> 立即刷新；右键卡片可锁定、隐藏到托盘或退出。关闭按钮只隐藏到托盘，退出请走托盘或右键菜单。</li>
+        <li><b>鼠标停留：</b>停在卡片上可查看行情时间、来源与错误状态，涨跌颜色遵循红涨绿跌。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="verify">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>校验与文件</h2>
+      <p>安装器未做商业签名，校验和用于确认下载完整、未被篡改。</p>
+    </div>
+    <div class="verify-grid">
+      <div class="hashbox">
+        <div class="label">
+          <span>StockGlance-Setup.exe · SHA-256</span>
+          <button class="copybtn" id="copy-hash" type="button">复制校验和</button>
+        </div>
+        <div class="hash" id="hash-text">15948759944c1d180479a151e5c4c5dfdf42b09e1bacb8f2142c1a90544967df</div>
+        <div class="cmd">certutil -hashfile StockGlance-Setup.exe SHA256</div>
+      </div>
+      <p class="okline">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>
+        本页安装器与作者本机已安装版本一致：v1.3.1，构建于 2026-08-13，50 项单元测试与 113 项兼容测试通过。
+      </p>
+      <div class="files">
+        <table>
+          <thead><tr><th>文件</th><th>大小</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><a href="StockGlance-Setup.exe" target="_blank" rel="noopener">StockGlance-Setup.exe</a></td><td class="num">78 KB</td><td>安装器，双击即装</td></tr>
+            <tr><td><a href="StockGlance-1.3.1-win11.zip" target="_blank" rel="noopener">StockGlance-1.3.1-win11.zip</a></td><td class="num">60 KB</td><td>完整包：安装器 + 使用说明 + 校验文件</td></tr>
+            <tr><td><a href="StockGlance-Setup.exe.sha256" target="_blank" rel="noopener">StockGlance-Setup.exe.sha256</a></td><td class="num">89 B</td><td>校验和 sidecar 文件</td></tr>
+            <tr><td><a href="README.md" target="_blank" rel="noopener">README.md（使用说明）</a></td><td class="num">5.4 KB</td><td>完整功能、操作与隐私说明</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>我的电脑能装吗？</summary>
+        <div class="answer"><p>需要 Windows 11（x64 或 ARM64）与系统自带的 .NET Framework 4.8，安装器会在安装前自动检查，不支持 Windows 10。程序为 AnyCPU 纯托管代码，无第三方运行时依赖；x64 已完整实机验证，ARM64 尚未完整实测。</p></div>
+      </details>
+      <details>
+        <summary>为什么 SmartScreen / 浏览器提示风险？</summary>
+        <div class="answer"><p>安装包尚未购买商业 Authenticode 签名，因此显示“未知发布者”。文件来自作者本人构建，对照本页 SHA-256 一致即可放心：SmartScreen 点“更多信息”→“仍要运行”，浏览器下载提示选择“保留”。</p></div>
+      </details>
+      <details>
+        <summary>行情是实时的吗？</summary>
+        <div class="answer"><p>“每 10–20 秒刷新”是应用的请求频率，不是交易所零延迟。A 股默认腾讯公开网页行情，失败时备用东方财富；伦敦金用腾讯网页行情；Au99.99 用上金所官方延时页，必要时回退当日收盘价并明确标注。实际延迟取决于数据源、网络与交易状态。行情仅供参考，不构成投资建议。</p></div>
+      </details>
+      <details>
+        <summary>我的自选股会被上传吗？</summary>
+        <div class="answer"><p>不会。应用不登录、不交易、无遥测，只向相应行情域名请求当前标的；代码、窗口位置与外观保存在本机 %LOCALAPPDATA%\StockGlance\settings.json。卸载会删除程序与启动项，但保留这份设置，方便重装或升级。</p></div>
+      </details>
+      <details>
+        <summary>如何升级或卸载？</summary>
+        <div class="answer"><p>升级：直接运行新版安装器，原子升级并保留个人设置，旧版覆盖新版会被拒绝。卸载：Windows 设置 → 应用 → 已安装的应用，找到“一瞥行情 / StockGlance”，或用开始菜单里的卸载快捷方式。</p></div>
+      </details>
+      <details>
+        <summary>出问题去哪看日志？</summary>
+        <div class="answer"><p>异常日志在 %LOCALAPPDATA%\StockGlance\logs\StockGlance.log，保留当前日志与一个 1 MB 历史日志。反馈故障时可附上，但请先检查其中是否有不想分享的本机信息。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>一瞥行情 StockGlance v1.3.1 · 作者自构建发行包 · 行情来源：腾讯 / 东方财富公开网页行情、上海黄金交易所官方延时页。</p>
+    <p>行情仅供参考，不构成投资建议。本页面与安装包由作者提供，供个人与测试用户使用。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-hash');
+  var text = document.getElementById('hash-text');
+  if (!btn || !text) return;
+  var original = btn.textContent;
+  function done(ok) {
+    btn.textContent = ok ? '已复制' : '请手动全选复制';
+    setTimeout(function () { btn.textContent = original; }, 1800);
+  }
+  btn.addEventListener('click', function () {
+    var value = text.textContent.trim();
+    function fallback() {
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(text);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        done(false);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
